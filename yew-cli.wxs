@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Yew CLI" Language="1033" Version="1.0.0.0" Manufacturer="Yew CLI" UpgradeCode="{8A2E1B7C-5D9F-4E0A-8C1D-2F3B7E0A9C5D}">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Yew CLI" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="Path" />
+    </Feature>
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Yew CLI" />
+      </Directory>
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="yew.exe" Guid="*">
+        <File Id="yew.exe" Source="C:\Users\josep\source\repos\yew-cli\yew.exe" KeyPath="yes" Checksum="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="TARGETDIR">
+        <Component Id="Path" Guid="{C5D9E0A1-7B8C-4D6F-9E2A-3B4C5D6E7F8A}">
+            <CreateFolder/>
+            <Environment Id="PATH" Name="PATH" Value="[INSTALLFOLDER]" Permanent="no" Part="last" Action="set" System="yes" />
+        </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>
