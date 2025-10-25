@@ -14,9 +14,9 @@ var showCmd = &cobra.Command{
 	Short: "Show various project-related information",
 }
 
-var showLogsCmd = &cobra.Command{
-	Use:   "logs",
-	Short: "Show a project's log file",
+var showAdrsCmd = &cobra.Command{
+	Use:   "adrs",
+	Short: "Show a project's ADR file",
 	Run: func(cmd *cobra.Command, args []string) {
 		company := config.GetDefaultCompany()
 		project := config.GetDefaultProject()
@@ -25,19 +25,23 @@ var showLogsCmd = &cobra.Command{
 			project = projectFlag
 		}
 
+		if companyFlag != "" {
+			company = companyFlag
+		}
+
 		if company == "" || project == "" {
-			fmt.Println("Error: DefaultCompany or DefaultProject not set in .yewconfig")
+			fmt.Println("Error: DefaultCompany or DefaultProject not set")
 			os.Exit(1)
 		}
 
-		logFilePath := filepath.Join(company, project, "logs", fmt.Sprintf("%s.md", project))
+		adrFilePath := filepath.Join(company, project, project+".md")
 
-		content, err := os.ReadFile(logFilePath)
+		content, err := os.ReadFile(adrFilePath)
 		if err != nil {
 			if os.IsNotExist(err) {
-				fmt.Printf("Log file not found for project %s\n", project)
+				fmt.Printf("ADR file not found for project %s\n", project)
 			} else {
-				fmt.Println("Error reading log file:", err)
+				fmt.Println("Error reading ADR file:", err)
 			}
 			os.Exit(1)
 		}
@@ -47,6 +51,7 @@ var showLogsCmd = &cobra.Command{
 }
 
 func init() {
-	showCmd.AddCommand(showLogsCmd)
-	showLogsCmd.Flags().StringVarP(&projectFlag, "project", "p", "", "Override default project")
+	showCmd.AddCommand(showAdrsCmd)
+	showAdrsCmd.Flags().StringVarP(&projectFlag, "project", "p", "", "Override default project")
+	showAdrsCmd.Flags().StringVarP(&companyFlag, "company", "c", "", "Override default company")
 }

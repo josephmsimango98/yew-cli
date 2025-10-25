@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="Yew CLI" Language="1033" Version="1.0.0.0" Manufacturer="Yew CLI" UpgradeCode="{8A2E1B7C-5D9F-4E0A-8C1D-2F3B7E0A9C5D}">
+  <Product Id="*" Name="Yew CLI" Language="1033" Version="1.0.1.0" Manufacturer="Yew CLI" UpgradeCode="{8A2E1B7C-5D9F-4E0A-8C1D-2F3B7E0A9C5D}">
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
 
     <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
