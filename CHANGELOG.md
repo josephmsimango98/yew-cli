@@ -5,8 +5,7 @@
 ### Added
 
 - Initial release of the Yew CLI.
-- Implemented `yew adr new` command for creating Architecture Decision Records.
-- Implemented `yew log entry` command for adding chronological project log entries.
-- Implemented `yew show logs` command for displaying project log files.
+- Implemented `yew adr` command for creating Architecture Decision Records.
+- Implemented `yew show adrs` command for displaying project ADR files.
 - Created a WiX-based installer for the Yew CLI.
 - Documented currently implemented features in `docs/features.md`.

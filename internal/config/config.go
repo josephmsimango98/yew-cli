@@ -56,3 +56,9 @@ func GetDefaultCompany() string {
 func GetDefaultProject() string {
 	return viper.GetString("DefaultProject")
 }
+
+// Set sets a configuration key-value pair.
+func Set(key, value string) error {
+	viper.Set(key, value)
+	return viper.WriteConfig()
+}

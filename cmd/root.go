@@ -10,7 +10,7 @@ import (
 
 var rootCmd = &cobra.Command{
 	Use:   "yew",
-	Short: "Yew CLI is a tool for managing ADRs and project logs.",
+	Short: "Yew CLI is a tool for managing ADRs and project organization.",
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -26,6 +26,7 @@ func init() {
 	cobra.OnInitialize(config.InitConfig)
 
 	rootCmd.AddCommand(adrCmd)
-	rootCmd.AddCommand(logCmd)
 	rootCmd.AddCommand(showCmd)
+	rootCmd.AddCommand(configCmd)
+	rootCmd.AddCommand(addCmd)
 }

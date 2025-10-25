@@ -1,6 +1,6 @@
 # Yew CLI
 
-Yew CLI is a command-line tool for managing Architecture Decision Records (ADRs) and chronological project logs.
+Yew CLI is a command-line tool for managing Architecture Decision Records (ADRs) and related project activities.
 
 ## Getting Started
 
@@ -32,39 +32,23 @@ All commands should be run with `.\yew.exe` if the executable's directory is not
 Create a new Architecture Decision Record:
 
 ```bash
-.\yew.exe adr new "My Decision Title"
+.\yew.exe adr "My Decision Title"
 ```
 
-This will create a new Markdown file in the `adr/` directory, e.g., `adr/0001-my-decision-title.md`.
+This will append a new ADR entry to the project's `.md` file, e.g., `MyCompany/MyProject/MyProject.md`.
 
-### Project Logs
+#### View Project ADRs
 
-#### Add a Log Entry
-
-Add a new chronological log entry to your project. Logs are stored in `[Company]/[Project]/logs/[ProjectName].md`.
+View the entire ADR file for a project:
 
 ```bash
-.\yew.exe log entry "Completed feature X and Y"
+.\yew.exe show adrs
 ```
 
-To add a log entry to a specific project (overriding the default in `.yewconfig`):
+To view ADRs for a specific project (overriding the default):
 
 ```bash
-.\yew.exe log entry -p MySpecificProject "Started work on task Z"
-```
-
-#### View Project Logs
-
-View the entire log file for a project:
-
-```bash
-.\yew.exe show logs
-```
-
-To view logs for a specific project (overriding the default):
-
-```bash
-.\yew.exe show logs -p MySpecificProject
+.\yew.exe show adrs -p MySpecificProject
 ```
 
 ## Project Structure
@@ -73,16 +57,11 @@ After using Yew CLI, your project directory might look like this:
 
 ```
 /your-project-root
-  /adr
-    0001-initial-architecture.md
-    0002-use-postgres-for-database.md
   /MyCompany
     /MainProject
-      /logs
-        MainProject.md
-    /DealFlow
-      /logs
-        DealFlow.md
+      MainProject.md  # Contains all ADRs for the project
+    /TestProject
+      TestProject.md
   yew.exe
-  .yewconfig (in your home directory)
+  .yewconfig (in home directory)
 ```
